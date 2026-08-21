@@ -1,18 +1,15 @@
-# 🎬 CineMatch AI: Multi-Model Movie Recommendation System
+# Ameya's Movie Recommendation System
 
-An end-to-end local **Artificial Intelligence & Machine Learning (AIML) Portfolio Project** featuring 5 sequential pedagogical Jupyter notebooks, precomputed serialized model artifacts, a high-performance **FastAPI** backend, and an interactive **dark-theatre cinema web UI** for exploring and comparing recommendation algorithms in real-time.
 
----
+## Key Highlights & Features
 
-## 🌟 Key Highlights & Features
-
-- **Sequential ML Notebooks (01 to 05):** Clean, student-friendly notebooks covering EDA, Content-Based Filtering, Popularity Scoring, Collaborative Filtering, and Hybrid Fusion.
+- **Sequential ML Notebooks**
 - **Multi-Algorithm Support:**
-  - **⚡ Weighted Hybrid Recommender:** Dynamically tune Content ($\alpha$), Collaborative ($\beta$), and Popularity ($\gamma$) weights with real-time recalculation.
-  - **🎯 Content-Based Engine:** Feature engineering on a 5,000-dimensional "Metadata Soup" (overview + director + top cast + keywords + genres) with Bag-of-Words vectorization and Cosine Similarity.
-  - **🔥 Popularity & Trending (IMDB Weighted Rating):** Bayesian weighted rating formula resolving the Cold-Start problem and rating volume bias.
-  - **👥 Item-Item Collaborative Filtering:** Sparsity-filtered user rating interaction matrix ($\ge 10$ user ratings, $\ge 15$ movie ratings) with TruncatedSVD latent factor modeling.
-  - **⚖️ Side-by-Side Comparator:** Compare recommendations from different models simultaneously for any selected film.
+  - **Weighted Hybrid Recommender:** Dynamically tune Content ($\alpha$), Collaborative ($\beta$), and Popularity ($\gamma$) weights with real-time recalculation.
+  - **Content-Based Engine:** Feature engineering on a 5,000-dimensional "Metadata Soup" (overview + director + top cast + keywords + genres) with Bag-of-Words vectorization and Cosine Similarity.
+  - **Popularity & Trending (IMDB Weighted Rating):** Bayesian weighted rating formula resolving the Cold-Start problem and rating volume bias.
+  - **Item-Item Collaborative Filtering:** Sparsity-filtered user rating interaction matrix ($\ge 10$ user ratings, $\ge 15$ movie ratings) with TruncatedSVD latent factor modeling.
+  - **Side-by-Side Comparator:** Compare recommendations from different models simultaneously for any selected film.
 - **Robust Cold-Start Fallback:** Intelligent fallback architecture that automatically reallocates weights to content similarity and popularity when user interaction history is sparse ($N < \text{threshold}$).
 - **Production Backend:** FastAPI backend loading precomputed artifacts at startup for $<5\text{ms}$ latency responses with zero runtime retraining.
 - **Cinema-Grade Web App:** Pure Vanilla HTML/CSS/JS frontend featuring a custom obsidian-and-gold theatre palette, autocomplete search, movie details modal, and dynamic poster integration with SVG fallback handling.
@@ -20,7 +17,7 @@ An end-to-end local **Artificial Intelligence & Machine Learning (AIML) Portfoli
 
 ---
 
-## 📐 System Architecture
+## System Architecture
 
 ```mermaid
 flowchart TD
@@ -67,7 +64,7 @@ flowchart TD
 
 ---
 
-## 🧮 Mathematical Formulations
+## Mathematical Formulations
 
 ### 1. Content-Based Cosine Similarity
 Computes the cosine angle between two high-dimensional text vectors $\mathbf{u}$ and $\mathbf{v}$ generated from the metadata soup:
@@ -100,7 +97,7 @@ $$\text{Fallback Score} = \frac{\alpha \cdot \text{Sim}_{\text{Content}} + \gamm
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 movie-recommendation-system/
@@ -139,7 +136,6 @@ movie-recommendation-system/
 │       └── app.js                        # Autocomplete, hybrid sliders & API client
 │
 ├── scripts/                              # Utility build & export scripts
-│   ├── generate_notebooks.py             # Programmatically builds all 5 notebooks
 │   └── export_models.py                  # Generates all /models artifacts
 │
 ├── requirements.txt                      # Python dependencies
@@ -148,7 +144,7 @@ movie-recommendation-system/
 
 ---
 
-## 🚀 Quickstart & Setup Guide
+## Quickstart & Setup Guide
 
 ### 1. Clone or Open the Repository
 ```bash
@@ -183,11 +179,11 @@ python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 Open your browser and navigate to:
-👉 **[http://127.0.0.1:8000](http://127.0.0.1:8000)**
+**[http://127.0.0.1:8000](http://127.0.0.1:8000)**
 
 ---
 
-## 🔌 API Reference Endpoints
+## API Reference Endpoints
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -204,26 +200,8 @@ Open your browser and navigate to:
 
 ---
 
-## 🎨 UI & Design System
-
-- **Cinema Dark-Theatre Palette:**
-  - `Background Canvas:` `#0a0d14` (Deep obsidian black)
-  - `Surface / Cards:` `#121622` (Midnight slate with glassmorphism)
-  - `Primary Accent:` `#e5a93b` / `#f5c518` (Warm cinema amber gold)
-  - `Secondary Accent:` `#e50914` (Theatre crimson)
-  - `Tertiary Accent:` `#38bdf8` (Cyan cold-start badge)
-- **Typography:** Google Fonts `Outfit` (Headings) and `Plus Jakarta Sans` (Body).
-- **Graceful Image Fallbacks:** Built-in SVG poster generator ensuring seamless visual presentation when posters fail to load or API key is absent.
-
----
-
-## 📜 TMDB Attribution & Compliance
+## TMDB Attribution & Compliance
 
 > **Disclaimer:** This product uses the TMDB API but is not endorsed or certified by TMDB.
 >
 > All movie metadata, cast information, and posters are sourced from [The Movie Database (TMDB)](https://www.themoviedb.org/) and [MovieLens](https://grouplens.org/datasets/movielens/).
-
----
-
-## 🎓 Author & Portfolio Context
-Built as an educational AI/ML project demonstrating real-world recommender systems, feature engineering, vectorization, matrix factorization, and full-stack integration.
