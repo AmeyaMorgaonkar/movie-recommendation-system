@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Movie recommendation system implementing content-based, collaborative, popularity, and hybrid filtering.">
+    <title>Ameya's Movie Recommendation System</title>
+    
+    <!-- Clean typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="brand-group" id="brand-home-btn" role="button" tabindex="0">
+                <span class="brand-title">Ameya's Movie Recommendation System</span>
+            </div>
+
+            <!-- Header Search Bar on Right -->
+            <div class="header-search-wrapper">
+                <div class="header-search-box" id="search-input-box">
+                    <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="movie-search-input" 
+                        placeholder="Search any movie" 
+                        autocomplete="off"
+                        aria-label="Search any movie"
+                    >
+                    <button class="clear-search-btn" id="clear-search-btn" title="Clear search" style="display: none;">✕</button>
+                    <button class="search-btn" id="search-action-btn">Search</button>
+                </div>
+                <div class="autocomplete-dropdown" id="autocomplete-dropdown" style="display: none;"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        <!-- Discovery Feed View -->
+        <div id="discovery-view" class="view-section active">
+            <!-- Hero Spotlight Banner -->
+            <section class="spotlight-section" id="spotlight-section">
+                <!-- Dynamically populated spotlight -->
+            </section>
+
+            <!-- Categorized Rows Feed -->
+            <section class="feed-rows-section" id="feed-rows-section">
+                <!-- Category Row: Trending -->
+                <div class="feed-row" id="row-trending">
+                    <div class="row-header">
+                        <div class="row-title-group">
+                            <span class="row-tag">Popular</span>
+                            <h2 class="row-title">Trending Now</h2>
+                        </div>
+                        <div class="row-scroll-controls">
+                            <button class="scroll-btn prev-btn" data-target="carousel-trending" aria-label="Scroll left">‹</button>
+                            <button class="scroll-btn next-btn" data-target="carousel-trending" aria-label="Scroll right">›</button>
+                        </div>
+                    </div>
+                    <div class="row-carousel" id="carousel-trending">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Category Row: Top Rated -->
+                <div class="feed-row" id="row-top-rated">
+                    <div class="row-header">
+                        <div class="row-title-group">
+                            <span class="row-tag">Acclaimed</span>
+                            <h2 class="row-title">Top Rated All-Time</h2>
+                        </div>
+                        <div class="row-scroll-controls">
+                            <button class="scroll-btn prev-btn" data-target="carousel-top-rated" aria-label="Scroll left">‹</button>
+                            <button class="scroll-btn next-btn" data-target="carousel-top-rated" aria-label="Scroll right">›</button>
+                        </div>
+                    </div>
+                    <div class="row-carousel" id="carousel-top-rated">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Category Row: Sci-Fi -->
+                <div class="feed-row" id="row-scifi">
+                    <div class="row-header">
+                        <div class="row-title-group">
+                            <span class="row-tag">Genre</span>
+                            <h2 class="row-title">Sci-Fi & Fantasy</h2>
+                        </div>
+                        <div class="row-scroll-controls">
+                            <button class="scroll-btn prev-btn" data-target="carousel-scifi" aria-label="Scroll left">‹</button>
+                            <button class="scroll-btn next-btn" data-target="carousel-scifi" aria-label="Scroll right">›</button>
+                        </div>
+                    </div>
+                    <div class="row-carousel" id="carousel-scifi">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Category Row: Action -->
+                <div class="feed-row" id="row-action">
+                    <div class="row-header">
+                        <div class="row-title-group">
+                            <span class="row-tag">Genre</span>
+                            <h2 class="row-title">Action & Thriller</h2>
+                        </div>
+                        <div class="row-scroll-controls">
+                            <button class="scroll-btn prev-btn" data-target="carousel-action" aria-label="Scroll left">‹</button>
+                            <button class="scroll-btn next-btn" data-target="carousel-action" aria-label="Scroll right">›</button>
+                        </div>
+                    </div>
+                    <div class="row-carousel" id="carousel-action">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Category Row: Animation -->
+                <div class="feed-row" id="row-animation">
+                    <div class="row-header">
+                        <div class="row-title-group">
+                            <span class="row-tag">Genre</span>
+                            <h2 class="row-title">Animation & Family</h2>
+                        </div>
+                        <div class="row-scroll-controls">
+                            <button class="scroll-btn prev-btn" data-target="carousel-animation" aria-label="Scroll left">‹</button>
+                            <button class="scroll-btn next-btn" data-target="carousel-animation" aria-label="Scroll right">›</button>
+                        </div>
+                    </div>
+                    <div class="row-carousel" id="carousel-animation">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Recommendation Studio View -->
+        <div id="recommendation-view" class="view-section" style="display: none;">
+            <!-- Back to Discovery Feed Bar -->
+            <div class="view-nav-bar">
+                <button class="back-link-btn" id="btn-back-to-feed">
+                    <span class="back-arrow">←</span> Back to Discovery Feed
+                </button>
+            </div>
+
+            <!-- Selected Query Movie Banner -->
+            <section class="selected-movie-section" id="selected-movie-section">
+                <div class="selected-movie-card" id="selected-movie-card">
+                    <!-- Injected via JavaScript -->
+                </div>
+            </section>
+
+            <!-- Algorithm & Controls Bar -->
+            <section class="controls-section" id="controls-section">
+                <div class="controls-bar">
+                    <div class="controls-heading-group">
+                        <span class="controls-label">Algorithm:</span>
+                        <!-- Custom Designed Dropdown Component -->
+                        <div class="custom-dropdown" id="algorithm-dropdown">
+                            <button class="dropdown-trigger" id="dropdown-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                                <span class="trigger-text" id="dropdown-current-label">Hybrid Recommender</span>
+                                <svg class="dropdown-chevron" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </button>
+                            <div class="dropdown-menu" id="dropdown-menu" role="listbox" style="display: none;">
+                                <div class="dropdown-option selected" data-value="hybrid" role="option">
+                                    <div class="opt-content">
+                                        <div class="opt-name">Hybrid Recommender</div>
+                                        <div class="opt-desc">Weighted blend of content, collaborative, and popularity</div>
+                                    </div>
+                                </div>
+                                <div class="dropdown-option" data-value="content" role="option">
+                                    <div class="opt-content">
+                                        <div class="opt-name">Content-Based Filtering</div>
+                                        <div class="opt-desc">Matches director, cast, genres, keywords, and plot summary</div>
+                                    </div>
+                                </div>
+                                <div class="dropdown-option" data-value="collaborative" role="option">
+                                    <div class="opt-content">
+                                        <div class="opt-name">Collaborative Filtering</div>
+                                        <div class="opt-desc">Item-item rating matrix based on user co-occurrence</div>
+                                    </div>
+                                </div>
+                                <div class="dropdown-option" data-value="popularity" role="option">
+                                    <div class="opt-content">
+                                        <div class="opt-name">Trending & Popularity</div>
+                                        <div class="opt-desc">IMDB weighted rating formula across catalog & genres</div>
+                                    </div>
+                                </div>
+                                <div class="dropdown-option" data-value="compare" role="option">
+                                    <div class="opt-content">
+                                        <div class="opt-name">Side-by-Side Compare</div>
+                                        <div class="opt-desc">Compare all algorithm outputs simultaneously</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fine-Tune Weights Toggle Button -->
+                        <button class="tune-weights-btn" id="btn-toggle-tuning" type="button" title="Tune hybrid algorithm weight parameters">
+                            <svg class="tune-icon" viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+                                <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>Tune Weights</span>
+                        </button>
+                    </div>
+
+                    <div class="results-meta-inline">
+                        <span class="results-count-text" id="results-count-badge">10 recommendations</span>
+                    </div>
+                </div>
+
+                <!-- Hybrid Weights Panel (Collapsible, hidden by default) -->
+                <div class="control-panel" id="panel-hybrid" style="display: none;">
+                    <div class="sliders-wrapper">
+                        <div class="slider-row">
+                            <div class="slider-info">
+                                <span class="slider-title">Content Similarity (α)</span>
+                                <span class="slider-desc">Plot, cast, director, keywords</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="50" step="5" class="range-slider" id="slider-alpha">
+                            <span class="slider-value" id="val-alpha">50%</span>
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="slider-info">
+                                <span class="slider-title">Collaborative Matrix (β)</span>
+                                <span class="slider-desc">User rating patterns</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="30" step="5" class="range-slider" id="slider-beta">
+                            <span class="slider-value" id="val-beta">30%</span>
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="slider-info">
+                                <span class="slider-title">Popularity Score (γ)</span>
+                                <span class="slider-desc">IMDB weighted rating</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="20" step="5" class="range-slider" id="slider-gamma">
+                            <span class="slider-value" id="val-gamma">20%</span>
+                        </div>
+
+                        <div class="slider-actions">
+                            <button class="reset-btn" id="btn-reset-weights">Reset (50:30:20)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Panel -->
+                <div class="control-panel" id="panel-content" style="display: none;">
+                    <p class="panel-desc">Recommendations computed using cosine similarity over a 5,000-dimensional CountVectorizer metadata soup.</p>
+                </div>
+
+                <!-- Collaborative Panel -->
+                <div class="control-panel" id="panel-collaborative" style="display: none;">
+                    <p class="panel-desc">Recommendations derived from an item-item cosine similarity rating matrix filtered for dense interactions.</p>
+                </div>
+
+                <!-- Popularity Panel -->
+                <div class="control-panel" id="panel-popularity" style="display: none;">
+                    <div class="genre-bar" id="genre-chips-container">
+                        <!-- Genre chips dynamically loaded -->
+                    </div>
+                </div>
+
+                <!-- Compare Panel -->
+                <div class="control-panel" id="panel-compare" style="display: none;">
+                    <p class="panel-desc">Showing side-by-side outputs for Content-Based, Collaborative Filtering, and Weighted Hybrid models.</p>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="results-section">
+                <!-- Loading Indicator -->
+                <div class="loading-state" id="loading-state" style="display: none;">
+                    <div class="spinner"></div>
+                    <span class="loading-text">Loading recommendations...</span>
+                </div>
+
+                <!-- Movies Grid -->
+                <div class="movie-grid" id="movie-grid">
+                    <!-- Injected via JavaScript -->
+                </div>
+
+                <!-- Side-by-Side Comparison Container -->
+                <div class="compare-grid" id="compare-container" style="display: none;">
+                    <div class="compare-col">
+                        <div class="compare-col-header">Content-Based</div>
+                        <div class="compare-list" id="compare-content-list"></div>
+                    </div>
+                    <div class="compare-col">
+                        <div class="compare-col-header">Collaborative</div>
+                        <div class="compare-list" id="compare-collab-list"></div>
+                    </div>
+                    <div class="compare-col">
+                        <div class="compare-col-header">Hybrid Blend</div>
+                        <div class="compare-list" id="compare-hybrid-list"></div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <p class="empty-title">No movies found</p>
+                    <p class="empty-desc">Try searching for a different movie title.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Movie Details Modal -->
+    <div class="modal-overlay" id="movie-modal" style="display: none;" role="dialog" aria-modal="true">
+        <div class="modal-dialog" id="modal-card">
+            <button class="modal-close" id="modal-close-btn" aria-label="Close">✕</button>
+            <div class="modal-content" id="modal-body">
+                <!-- Modal content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Clean, Compliant Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="tmdb-block">
+                <svg class="tmdb-logo" viewBox="0 0 185.04 130.04" width="55" height="24" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="185.04" height="130.04" rx="12" fill="#0d253f"/>
+                    <path d="M38.5 45.3h108v16.2H102v42.5H83V61.5H38.5V45.3z" fill="#01b4e4"/>
+                    <circle cx="140" cy="90" r="14" fill="#90cea1"/>
+                </svg>
+                <span class="tmdb-text">This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+            </div>
+
+            <div class="footer-stats">
+                <span>Catalog: 4,803 Movies</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
